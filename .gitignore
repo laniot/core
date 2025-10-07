@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+*.bin
+*.elf
+*.map
+
+# ESP-IDF configuration
+.devcontainer/
+sdkconfig
+sdkconfig.old
+
+# Local configuration with sensitive credentials
+main/app_config.h
+
+# IDE settings (uncomment if you don't want to share)
+.vscode/
+.idea/
+
+# Compiled Python files
+*.pyc
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
