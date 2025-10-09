@@ -18,13 +18,16 @@ jobs:
       - name: ESP-IDF toolchain
         uses: espressif/esp-idf-ci-action@v1
         with:
-          esp_idf_version: v5.2
+          esp_idf_version: v5.5.1
 
       - name: Configure target and build
         run: |
+          rm -f sdkconfig sdkconfig.old
           idf.py set-target esp32s3
+          idf.py reconfigure
           idf.py build
-
+        env:
+          IDF_TARGET: esp32s3
       - name: Collect firmware
         run: |
           mkdir -p dist
